@@ -1,7 +1,7 @@
 import {experiments} from './studies.mjs'
 const $=s=>document.querySelector(s)
 const rooms={security:'Cybersecurity',ai:'Artificial intelligence',network:'Networking',art:'Creative coding',play:'Playground'}
-const notes={security:'Synthetic events only. All exercises run locally in the browser.',ai:'Small models and transparent decisions using illustrative data.',network:'Animated models only. No packets or DNS queries leave this room.',art:'Draw with code or visit the gallery of four interactive experiences.',play:'Quick challenges for memory, logic and speed.'}
+const notes={security:'Synthetic events only. All exercises run locally in the browser.',ai:'Small models and transparent decisions using illustrative data.',network:'Animated models only. No packets or DNS queries leave this room.',art:'Draw with code or visit the gallery of eight interactive experiences.',play:'Quick challenges for memory, logic and speed.'}
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches
 const boot=$('#boot')
 if(!still&&!location.hash)boot.querySelector('pre').textContent='GBK / SYSTEM INIT'
@@ -46,7 +46,7 @@ function render(){
  $('#notice').textContent=notes[room]
  if(!item){
   bench.classList.remove('wide');$('#expand').textContent='Fullscreen'
-  $('#catalog').innerHTML=items.map((x,i)=>`<a href="#${room}/${x.id}"><small>0${i+1} / ${rooms[room]}</small><h3>${x.title}</h3><p>${x.task}</p><strong>Launch ↗</strong></a>`).join('')+(room==='art'?'<a href="/creative-lab/"><small>Gallery</small><h3>Motion studies</h3><p>Explore butterflies, planets, code rain and particle sculptures.</p><strong>Launch gallery ↗</strong></a>':'')
+  $('#catalog').innerHTML=items.map((x,i)=>`<a href="#${room}/${x.id}"><small>0${i+1} / ${rooms[room]}</small><h3>${x.title}</h3><p>${x.task}</p><strong>Launch ↗</strong></a>`).join('')+(room==='art'?'<a href="/creative-lab/"><small>Gallery</small><h3>Motion studies</h3><p>Explore the bouquet, galaxies, typographic sculptures and more.</p><strong>Launch gallery ↗</strong></a>':'')
   hero(0);return
  }
  const abort=new AbortController()

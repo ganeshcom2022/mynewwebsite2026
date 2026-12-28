@@ -1,0 +1,9 @@
+<section class="signals wrap reveal" id="signals">
+ <div class="signal-map"><canvas width="640" height="345" aria-label="Illustrative network paths across a world map"></canvas><small>Simulated network traffic</small></div>
+ <div class="signal-copy">
+  <p class="sec-num">Security watch</p><h2>Cyber intelligence</h2>
+  <p id="feedState" role="status">CISA · Checking catalogue…</p>
+  <div id="alerts"></div>
+  <a id="headline" href="/intelligence/#newsList">Cybersecurity news ↗</a><div class="signal-links"><a href="/intelligence/">All advisories ↗</a><a href="/command/">Command Centre ↗</a></div>
+ </div>
+</section>

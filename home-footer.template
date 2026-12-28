@@ -1,0 +1,12 @@
+<footer class="end"><div class="wrap">
+ <div><a class="signature" href="/contact/">Ganesh Bahadur Khatri</a><p>Cybersecurity graduate · Sydney, Australia</p></div>
+ <div class="end-links"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="https://www.linkedin.com/in/ganesh0007">LinkedIn ↗</a><a href="https://github.com/ganeshcom2022">GitHub ↗</a></div>
+</div></footer>
+<button id="ask" aria-label="Ask about Ganesh" aria-haspopup="dialog">✦ Ask</button>
+<dialog id="guide" aria-label="Portfolio assistant">
+ <button id="dismiss" aria-label="Close assistant">×</button><h2>Ask about Ganesh</h2>
+ <p>Local search of portfolio facts</p>
+ <div id="suggest"><button>Qualifications</button><button>Projects</button><button>Availability</button><button>Contact</button></div>
+ <div id="reply" role="status">Choose a topic or type a question.</div>
+ <form><input maxlength="240" aria-label="Question" placeholder="What has Ganesh studied?" required><button>Ask</button></form>
+</dialog>

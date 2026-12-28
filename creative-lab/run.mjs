@@ -84,20 +84,26 @@ if(!slug){
   $('#sound').textContent=audio.state==='running'?'Sound on':'Sound off'
  }
  addEventListener('pagehide',()=>audio?.suspend())
- await mount($('canvas'),p,false)
+ if(slug==='eternal-bouquet'){
+  window.bouquetConfig={...settings,...p,still}
+  await import('./eternal-bouquet/three.min.js')
+  await import('./eternal-bouquet/script.js')
+  if(window.fallbackBloom)await mount(window.fallbackBloom,p,false)
+  $('footer button').addEventListener('click',()=>pause(false))
+ }else await mount($('canvas'),p,false)
 }
 function pause(on){
  window.paused=on;$('#pause').textContent=on?'Play':'Pause'
- window.refresh?.();
+ window.refresh?.();window.drawBloom?.()
 }
 if(slug){
  const methods={
-
-
-
+  'eternal-bouquet':'Three.js and WebGL place instanced text along curved petal surfaces. Pinch or scroll to zoom. A Canvas version runs when WebGL is unavailable.',
+  'galaxy-of-love':'Canvas interpolates between spiral star positions and samples from a text mask.',
+  'infinite-heart':'Canvas projects points from a rotating heart surface. Each point draws a phrase.',
   'digital-butterfly-garden':'Canvas Bézier curves draw wings. Each butterfly follows a damped target.',
   'cosmic-universe':'Canvas projects circular paths onto a tilted plane and sorts the planets by depth.',
-
+  'eternal-fireworks':'Canvas samples letters and parametric curves to assign each spark a target.',
   'matrix-identity':'Canvas moves columns of glyphs at different speeds and progressively reveals the name.',
   'ai-particle-sculpture':'Canvas blends between six calculated point clouds using smooth interpolation.'
  }
