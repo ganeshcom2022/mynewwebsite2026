@@ -1,0 +1,101 @@
+body[data-page=home]{background:#040811}
+.hero h1{position:relative}
+.hero h1 .line>span{animation-delay:1.12s}
+.hero h1 .line:nth-child(2)>span{animation-delay:1.21s}
+.name-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sydney{display:block;margin-top:11px;font:12px monospace;color:#99aec9}
+#earth{right:3%;bottom:7%;width:min(25vw,42vh);height:min(25vw,42vh);transition:translate .4s ease-out;z-index:3}
+#spin{position:absolute;z-index:5;right:4%;bottom:7%;border-radius:50%;width:38px;height:38px;border:1px solid #7794b366;background:#081324;color:#bce5ff;cursor:pointer}
+.hero .hero-content{z-index:3}
+.hero .snow{left:57%;top:49%}
+#siteNav .monogram{animation:stamp 1.4s both}
+@keyframes stamp{from{opacity:0;transform:rotateY(90deg)}}
+#providers{padding:60px 0 52px;margin:0;background:linear-gradient(155deg,#08172d,#070b15);border-bottom:1px solid #8193c62b}
+#providers>.wrap{padding:0 clamp(20px,4vw,44px)}
+.rail-heading,.signal-links,.end>.wrap,.end-links{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rail-heading{margin-bottom:22px}
+.rail-heading a,.signal-links a,#skillDetail a,.end-links a,#reply a{color:#96d5ff;text-decoration:none;font-weight:600}
+.rail-heading a:hover,.signal-links a:hover,.end a:hover{text-decoration:underline}
+.rail-heading h2,.signals h2,#skills h2,#selection h2{font:550 clamp(34px,4.4vw,66px)/1.1 system-ui;letter-spacing:-.055em}
+#logos{scroll-snap-type:none;touch-action:pan-x pan-y;padding:18px 0;overscroll-behavior-x:contain}
+#logos>*{height:124px;flex:0 0 clamp(210px,20vw,284px);gap:12px;animation:none}
+#logos img{height:42px}
+#logos small{font-size:11px;text-align:center;padding-inline:6px}
+#logos>[data-company=ec] img{height:60px}
+#logos>[data-company=ine]{color:white}
+#roll[hidden]{display:none}
+.signals{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center;padding-block:clamp(68px,9vw,128px)}
+.signal-map{text-align:center;background:radial-gradient(ellipse,#0c2645,transparent 70%)}
+.signal-map canvas{width:100%;display:block}
+.signal-map small,#feedState{font:12px/1.5 monospace;color:#9cb2cd}
+#feedState{margin:18px 0 12px}
+#alerts a{display:flex;align-items:center;gap:14px;border-top:1px solid #fff2;color:#ecf2ff;padding:14px 0;font-size:14px;text-decoration:none}
+#alerts code{color:#90daff;font-size:12px;white-space:nowrap}
+.signal-links{justify-content:flex-start;margin-top:22px;font-size:14px}
+#skills{padding:64px 0;background:linear-gradient(#080f1c,#060b16)}
+#skills .sec-num{display:none}
+#skills .planet .orb{animation:float 5s ease-in-out infinite alternate}
+#skills .planet:nth-child(odd) .orb{animation-delay:-3s}
+@keyframes float{to{translate:0 6px}}
+#skillDetail a{display:block;margin-top:22px}
+#film a{transition:transform .32s}
+#selection{padding-block:90px}
+.end{padding:46px 0;background:#040812}
+.end .signature{text-decoration:none;color:white}
+.end p{color:#96a9bf;font-size:13px}
+.end-links{margin-right:80px}
+#ask,#guide button{border:1px solid #82c4ff54;padding:10px 15px;border-radius:32px;background:#0a1b33;color:#cdecff;cursor:pointer;font:600 13px system-ui}
+#ask{position:fixed;bottom:18px;right:18px;z-index:42;box-shadow:0 4px 20px #0006}
+#guide{margin:auto;width:min(440px,94vw);border-radius:21px;padding:25px;background:#091322;border:1px solid #769bca66;color:white}
+#guide #dismiss{float:right;font-size:18px;padding:5px 12px}
+#guide p{color:#abc3df;font-size:13px}
+#suggest,#guide form{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+#suggest button{padding:8px 10px}
+#reply{white-space:pre-line;overflow-wrap:anywhere;color:#d6e8fb;margin:22px 0;font:15px/1.6 system-ui}
+#reply a{display:block;margin-top:14px}
+#guide input{min-width:0;flex:1;background:#ffffff0a;color:white;border:1px solid #ffffff35;padding:12px;border-radius:14px;font-size:16px}
+.recruiter-on #ask,.recruiter-on .end{display:none}
+@media(max-width:950px){
+ .hero .snow{left:auto;top:auto}
+ #earth{top:calc(103px + min(74vw,43svh,375px) - 118px);right:max(1vw,calc(50% - 245px));height:174px;width:174px}
+ #spin{top:calc(115px + min(74vw,43svh,375px));right:max(4vw,calc(50% - 235px));width:30px;height:30px}
+ .hero .hero-content{padding-top:44px}
+ .signals{grid-template-columns:1fr;gap:34px}
+ .signal-map{max-width:580px;margin:auto}
+ #selection{padding-block:58px}
+ #ask{bottom:12px;right:12px}
+}
+@media(max-width:540px){
+ .rail-heading a{font-size:13px}
+ .rail-heading h2{font-size:29px}
+ .provider-tabs{gap:8px}
+ #providers{padding:36px 0}
+ #logos>*{flex-basis:62%;height:110px}
+ #logos img{height:33px}
+ #logos small{font-size:10px}
+ #alerts a{flex-wrap:wrap;gap:6px}
+ .end-links{margin-right:40px}
+ #earth{width:144px;height:144px;right:0}
+ #spin{top:calc(111px + min(74vw,43svh,375px))}
+}
+@media(prefers-reduced-motion:reduce){#logos>*{animation:none!important}.hero h1 .line>span{animation:none!important}}
+#logos a{text-decoration:none}
+#logos small{text-wrap:balance}
+#logos>[data-company=ine] small{color:#fff}
+#skills .planet:is(:hover,:focus-visible) .orb{animation-play-state:paused}
+#signals{scroll-margin-top:100px}
+@media(max-width:360px){.provider-tabs{gap:4px}.provider-tabs button{font-size:11px}.provider-tabs button:nth-child(n+4){min-width:24px;width:24px}.rail-heading{gap:7px}}
+#headline{display:block;color:#c2d9ff;line-height:1.5;font-size:14px;text-decoration:none;padding-top:14px;border-top:1px solid #fff2}
+#headline:hover,#alerts a:hover{color:white;text-decoration:underline}
+.filmStep{width:46px;height:46px;border-radius:50%;background:#091423;border:1px solid #ffffff36;color:white;margin-left:12px;cursor:pointer}
+.filmStep:hover{border-color:var(--cyan)}
+#film a{padding-right:4px}
+#film a img{margin-bottom:18px}
+#film a small{display:none}
+#film a{font-size:clamp(18px,1.8vw,27px)}
+@media(min-width:951px){.hero .snow{top:52%}.hero .hero-actions{margin-top:32px}}
+@media(max-width:950px){.hero{justify-content:center}#earth{top:calc(50% - 140px)}#spin{top:calc(50% + 8px)}}
+@media(max-width:540px){#earth{top:calc(50% - 128px)}#spin{top:calc(50% + 2px)}}
+/* Use the portal's own exit animation before normal document navigation. */
+body.departing .gate{animation:portal-exit .32s ease-in both}
+@keyframes portal-exit{to{transform:scale(1.08);opacity:.1;filter:blur(9px)}}

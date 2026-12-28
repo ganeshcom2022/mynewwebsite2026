@@ -1,0 +1,32 @@
+@media(prefers-reduced-motion:no-preference){body:not([data-page]) main{animation:enter .45s both}}
+@keyframes enter{from{opacity:0;translate:0 14px}}
+#switcher,.modebar,.mode-tools{display:flex;align-items:center;gap:6px}
+.modebar{justify-content:space-between;padding:16px 5%;border-bottom:1px solid #8884;position:sticky;top:0;background:var(--paper);z-index:12}
+.modebar a{text-decoration:none;color:inherit}
+.modebar strong{letter-spacing:-.04em}
+#switcher{background:#8881;padding:4px;border:1px solid #8884;border-radius:40px;isolation:isolate;gap:2px}
+#switcher a,.mode-tools button{display:block;padding:9px 15px;border-radius:32px;font:600 13px system-ui;color:inherit;text-decoration:none;white-space:nowrap;transition:.25s}
+#switcher a[aria-current]{background:var(--accent,#95eaff);color:#07121b;view-transition-name:selected-mode}
+#switcher a:hover,.mode-tools button:hover{background:#8884}
+.mode-tools button{cursor:pointer;background:transparent;border:1px solid #8885;padding:8px 11px}
+#palette{width:min(460px,94vw);padding:20px;border-radius:20px;border:1px solid #7896;background:#0c1220;color:white;margin:auto;z-index:99}
+dialog::backdrop{background:#01050cd9;backdrop-filter:blur(10px)}
+#palette a,#palette button{font:15px system-ui;color:white;display:block;background:none;padding:11px;text-align:left;text-decoration:none;border:none;cursor:pointer}
+#palette a:hover,#palette a:focus{background:#ffffff18}
+#palette input{width:100%;padding:14px;background:#ffffff10;color:white;border:1px solid #7898;border-radius:12px;font:16px system-ui}
+#palette [hidden]{display:none}
+html.day{--paper:#f5f6f9;--ink:#121825;--accent:#155978;--muted:#3a4a60;--line:#243b5b40;color-scheme:light;background:#f5f6f9}
+.day :is(.primary,button[aria-pressed=true],#switcher a[aria-current],#rooms [aria-current]){background:#154b74;color:white}
+.day :is(.cover b,#mount,#boot,#catalog a,#viewer){color:white;--muted:#c5d1dc;--accent:#73f2cb}
+.day option{background:white}
+.day #bench{background:#f5f6f9}
+.day #rooms a:not([aria-current]){color:#254461}
+.day #mount input{color:white}
+.day #palette input{color:#fff}
+@media(max-width:760px){
+.modebar{padding:12px 4%;flex-wrap:wrap;gap:10px}
+#switcher{order:5;width:100%;justify-content:space-between}
+#switcher a{flex:1;text-align:center;padding:8px;font-size:12px}
+.mode-tools button{padding:7px 10px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
