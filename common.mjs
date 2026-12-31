@@ -1,6 +1,6 @@
 const $=q=>document.querySelector(q)
-const routes=[['Portfolio','/'],['Work','/work/'],['Creative Lab','/lab/']]
-const current=location.pathname.startsWith('/work')?1:/^\/(creative-lab|lab)/.test(location.pathname)?2:0
+const routes=[['Portfolio','/'],['Work','/work/'],['Creative Lab','/lab/'],['Wonderland','/wonderland/']]
+const current=location.pathname.startsWith('/wonderland')?3:location.pathname.startsWith('/work')?1:/^\/(creative-lab|lab)/.test(location.pathname)?2:0
 const holder=$('#siteNav .nav-inner')||$('.modebar')
 const nav=document.createElement('nav')
 nav.id='switcher';nav.setAttribute('aria-label','Website modes')
@@ -21,7 +21,7 @@ dialog.onclick=e=>{if(e.target!==query)dialog.close()}
 $('#commands').onclick=()=>{query.value='';query.oninput();dialog.showModal();query.focus()}
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#commands').click()}
- if(e.altKey&&['1','2','3'].includes(e.key))location.assign(routes[+e.key-1][1])
+ if(e.altKey&&['1','2','3','4'].includes(e.key))location.assign(routes[+e.key-1][1])
 })
 function light(on){
  document.documentElement.classList.toggle('day',on)
